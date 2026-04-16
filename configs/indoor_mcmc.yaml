@@ -1,0 +1,38 @@
+# indoor_mcmc.yaml
+# Tuned for: single-room apartment scans, ~100-200 Polycam images
+# Hardware target: Colab A100 (40 GB VRAM)
+# Expected output quality: 27-29 dB PSNR
+
+training:
+  strategy: mcmc              # better than default for bounded indoor scenes
+  max_steps: 30000
+  data_factor: 2              # half-res; full-res is overkill for documentation use case
+  use_bilateral_grid: true    # CRITICAL: compensates for mixed indoor lighting (lamp + window)
+  cap_max: 1_000_000          # memory guard; apartments hit ~600k gaussians naturally
+  
+  # These are gsplat simple_trainer flag names — used directly in train.py
+  disable_viewer: true        # no Viser server in Colab
+  save_ply: true
+  
+  # Checkpoint steps — save to Drive so disconnects don't kill your run
+  ply_steps:
+    - 7000    # preview quality checkpoint (~3 min) — check this first
+    - 15000   # mid-quality checkpoint
+    - 30000   # final
+
+quality:
+  eval_steps: -1              # disable eval during training (saves ~15% time)
+  
+capture_notes: |
+  Indoor capture recommendations:
+  - 150-200 photos minimum
+  - 3 passes: waist height, eye level, slightly above
+  - Lock phone exposure before starting
+  - Shoot curtains/blinds CLOSED (windows cause mirror artifacts)
+  - Tilt up to capture ceiling on at least one pass
+  - Polycam LiDAR mode if iPhone 12 Pro or newer
+  
+known_issues:
+  - Windows and mirrors produce ghost geometry — crop in SuperSplat post-training
+  - Textureless white walls: use Polycam LiDAR mode, not photogrammetry
+  - Scale: metric if LiDAR-anchored (Polycam Pro), relative units otherwise
