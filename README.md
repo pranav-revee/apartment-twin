@@ -5,7 +5,7 @@
 
 [ANIMATED GIF PLACEHOLDER — replace with flythrough recording from SuperSplat]
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pranavreve/apartment-twin/blob/main/notebook/apartment_twin.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pranav-revee/apartment-twin/blob/main/notebook/apartment_twin.ipynb)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 ## Live Demo
