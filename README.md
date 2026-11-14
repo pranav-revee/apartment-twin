@@ -1,21 +1,7 @@
 # Apartment Twin
 
-Build a photorealistic 3D record of an apartment from a short phone video scan.
+Renters and landlords usually document a unit with messy photo dumps. This project turns a short phone walkthrough into a navigable 3D twin using Gaussian Splatting.
 
-## Problem
+Clear spatial record for move-in / move-out — not just another gallery of images.
 
-Move-in and move-out documentation is usually a pile of photos. Landlords and renters need a clearer record of the space.
-
-## Approach
-
-1. Capture a short walkthrough on a phone.
-2. Reconstruct the space with 3D Gaussian Splatting.
-3. Produce a navigable digital twin for documentation and review.
-
-## Stack
-
-Python · 3D Gaussian Splatting · computer vision
-
-## Status
-
-Active prototype for renter documentation workflows.
+**Skills:** 3D reconstruction · computer vision · Python · product-minded prototyping
